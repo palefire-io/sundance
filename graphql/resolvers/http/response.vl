@@ -1,0 +1,5 @@
+## Parse the external HTTP JSON body back into typed objects.
+#if($ctx.result.statusCode < 200 || $ctx.result.statusCode >= 300)
+    $util.error($ctx.result.body, "HttpError")
+#end
+$util.toJson($util.parseJson($ctx.result.body))

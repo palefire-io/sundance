@@ -1,0 +1,18 @@
+## Direct OpenSearch VTL resolver: full-text search Posts (no lambda in the path).
+{
+    "version": "2017-02-28",
+    "operation": "GET",
+    "path": "/posts/_search",
+    "params": {
+        "body": {
+            "from": 0,
+            "size": 20,
+            "query": {
+                "multi_match": {
+                    "query": "$ctx.args.query",
+                    "fields": ["title", "body"]
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,95 @@
+# Sundance example schema — a small blog / CMS.
+#
+# Every field below is wired to a resolver in graphql/resolver-config/config.ts.
+# Post fields use direct-VTL resolvers (DynamoDB / OpenSearch / HTTP); Comment
+# fields use lambda-backed pipeline resolvers.
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum CommentStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+type Post {
+  id: ID!
+  title: String!
+  body: String!
+  status: PostStatus!
+  authorId: String
+  createdAt: String
+}
+
+type Comment {
+  id: ID!
+  postId: ID!
+  author: String!
+  body: String!
+  status: CommentStatus!
+  createdAt: String
+}
+
+# Shapes returned by the external HTTP API (jsonplaceholder).
+type ExternalPost {
+  id: Int
+  userId: Int
+  title: String
+  body: String
+}
+
+type ExternalComment {
+  id: Int
+  postId: Int
+  name: String
+  email: String
+  body: String
+}
+
+input CreatePostInput {
+  title: String!
+  body: String!
+}
+
+input AddCommentInput {
+  postId: ID!
+  author: String!
+  body: String!
+}
+
+type Query {
+  # Post — direct DynamoDB (VTL)
+  listPosts: [Post]
+  getPost(id: ID!): Post
+  # Post — direct OpenSearch (VTL)
+  searchPosts(query: String!): [Post]
+  # Post — direct HTTP (VTL)
+  getExternalPosts: [ExternalPost]
+
+  # Comment — lambda pipelines
+  listComments(postId: ID!): [Comment]
+  searchComments(query: String!): [Comment]
+  getExternalComments: [ExternalComment]
+}
+
+type Mutation {
+  # Post — direct DynamoDB (VTL)
+  createPost(input: CreatePostInput!): Post
+  publishPost(id: ID!): Post
+  # Comment — lambda pipeline (runs moderation before writing)
+  addComment(input: AddCommentInput!): Comment
+}
+
+type Subscription {
+  commentAdded(postId: ID!): Comment
+    @aws_subscribe(mutations: ["addComment"])
+}
+
+schema {
+  query: Query
+  mutation: Mutation
+  subscription: Subscription
+}

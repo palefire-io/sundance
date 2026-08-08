@@ -1,0 +1,12 @@
+## Direct DynamoDB VTL resolver: list all Posts (Scan filtered on the "type" attribute).
+{
+    "version": "2018-05-29",
+    "operation": "Scan",
+    "filter": {
+        "expression": "#type = :type",
+        "expressionNames": { "#type": "type" },
+        "expressionValues": {
+            ":type": $util.dynamodb.toDynamoDBJson("post")
+        }
+    }
+}

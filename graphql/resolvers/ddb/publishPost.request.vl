@@ -1,0 +1,15 @@
+## Direct DynamoDB VTL resolver: publish a Post (UpdateItem sets status = PUBLISHED).
+{
+    "version": "2018-05-29",
+    "operation": "UpdateItem",
+    "key": {
+        "id": $util.dynamodb.toDynamoDBJson($ctx.args.id)
+    },
+    "update": {
+        "expression": "SET #status = :status",
+        "expressionNames": { "#status": "status" },
+        "expressionValues": {
+            ":status": $util.dynamodb.toDynamoDBJson("PUBLISHED")
+        }
+    }
+}

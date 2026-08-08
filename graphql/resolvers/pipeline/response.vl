@@ -1,0 +1,5 @@
+## Pipeline after-mapping template: returns the result of the last function in the pipeline.
+#if($ctx.error)
+    $util.error($ctx.error.message, $ctx.error.type)
+#end
+$util.toJson($ctx.prev.result)

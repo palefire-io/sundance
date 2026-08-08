@@ -1,0 +1,11 @@
+{
+    "version": "2018-05-29",
+    "operation": "Invoke",
+    "payload": {
+        "identity": $util.toJson($context.identity),
+        "info": $util.toJson($context.info),
+        "arguments": $util.toJson($context.arguments),
+        "stash": $util.toJson($context.stash),
+        "prev": $util.toJson($context.prev)
+    }
+}

@@ -1,0 +1,8 @@
+## Direct DynamoDB VTL resolver: fetch a single Post by id (no lambda in the path).
+{
+    "version": "2018-05-29",
+    "operation": "GetItem",
+    "key": {
+        "id": $util.dynamodb.toDynamoDBJson($ctx.args.id)
+    }
+}

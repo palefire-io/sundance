@@ -1,0 +1,5 @@
+## Shared DynamoDB response for list operations (Scan / Query) — returns the items array.
+#if($ctx.error)
+    $util.error($ctx.error.message, $ctx.error.type)
+#end
+$util.toJson($ctx.result.items)

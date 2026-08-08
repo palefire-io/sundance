@@ -1,0 +1,17 @@
+## Direct DynamoDB VTL resolver: create a Post (PutItem with a generated id).
+#set($id = $util.autoId())
+{
+    "version": "2018-05-29",
+    "operation": "PutItem",
+    "key": {
+        "id": $util.dynamodb.toDynamoDBJson($id)
+    },
+    "attributeValues": {
+        "type": $util.dynamodb.toDynamoDBJson("post"),
+        "title": $util.dynamodb.toDynamoDBJson($ctx.args.input.title),
+        "body": $util.dynamodb.toDynamoDBJson($ctx.args.input.body),
+        "status": $util.dynamodb.toDynamoDBJson("DRAFT"),
+        "authorId": $util.dynamodb.toDynamoDBJson($ctx.identity.username),
+        "createdAt": $util.dynamodb.toDynamoDBJson($util.time.nowISO8601())
+    }
+}

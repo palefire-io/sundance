@@ -1,0 +1,3 @@
+## Pipeline before-mapping template: runs before the functions in the pipeline.
+## Nothing to stash here — just proceed to the first function.
+{}

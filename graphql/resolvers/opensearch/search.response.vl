@@ -1,0 +1,9 @@
+## Map the OpenSearch hits array back into a list of Post objects.
+#if($ctx.error)
+    $util.error($ctx.error.message, $ctx.error.type)
+#end
+[
+#foreach($hit in $ctx.result.hits.hits)
+    $util.toJson($hit.get("_source"))#if($foreach.hasNext),#end
+#end
+]

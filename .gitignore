@@ -1,0 +1,22 @@
+*.js
+!jest.config.js
+*.d.ts
+node_modules
+dist
+
+# OS / editor cruft
+.DS_Store
+
+# never commit registry credentials
+.npmrc
+
+# local Claude Code settings (personal, not project state)
+.claude/settings.local.json
+
+# debug config
+.vscode/launch.json
+
+# CDK asset staging directory
+.cdk.staging
+cdk.out
+cdk.context.json

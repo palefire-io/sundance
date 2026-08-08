@@ -1,0 +1,11 @@
+## Direct HTTP VTL resolver: fetch posts from the external API (jsonplaceholder /posts).
+{
+    "version": "2018-05-29",
+    "method": "GET",
+    "resourcePath": "/posts",
+    "params": {
+        "headers": {
+            "Content-Type": "application/json"
+        }
+    }
+}

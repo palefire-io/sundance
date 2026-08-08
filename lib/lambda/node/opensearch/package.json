@@ -1,0 +1,16 @@
+{
+  "name": "sundance-lambda-opensearch",
+  "version": "1.0.0",
+  "description": "Sundance example: lambda-backed Comment search over OpenSearch.",
+  "main": "dist/index.js",
+  "license": "MIT",
+  "scripts": {
+    "build": "npm install --quiet && tsc",
+    "watch": "tsc --watch"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.130",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.4.5"
+  }
+}
